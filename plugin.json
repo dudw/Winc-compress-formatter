@@ -1,0 +1,3344 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "id": "dudw.Winc-compress-formatter",
+  "name": "%plugin.name%",
+  "description": "%plugin.description%",
+  "version": "0.1.0",
+  "winc": ">=0.4.0",
+  "license": "MIT",
+  "categories": [
+    "formatters",
+    "tools"
+  ],
+  "permissions": [
+    {
+      "kind": "process",
+      "command": "dprint"
+    },
+    {
+      "kind": "process",
+      "command": "minify"
+    }
+  ],
+  "requires": [
+    {
+      "program": "dprint",
+      "message": "%requires.dprint%",
+      "url": "https://dprint.dev/install/"
+    },
+    {
+      "program": "minify",
+      "message": "%requires.minify%",
+      "url": "https://github.com/tdewolff/minify#installation"
+    }
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "format-document",
+        "title": "%command.formatDocument%",
+        "command": "dprint",
+        "args": [
+          "fmt",
+          "--stdin",
+          "${file:name}",
+          "--config",
+          "${plugin:dir}/configs/dprint.json"
+        ],
+        "cwd": "${file:dir}",
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": [
+            "js",
+            "mjs",
+            "cjs",
+            "jsx",
+            "ts",
+            "mts",
+            "cts",
+            "tsx",
+            "json",
+            "md",
+            "markdown",
+            "toml",
+            "css",
+            "scss",
+            "less",
+            "sass",
+            "html",
+            "htm",
+            "xml",
+            "svg",
+            "yaml",
+            "yml",
+            "graphql",
+            "gql",
+            "jsonc"
+          ],
+          "settings": {
+            "format.useProjectConfig": false
+          }
+        }
+      },
+      {
+        "id": "format-document",
+        "title": "%command.formatDocument%",
+        "command": "dprint",
+        "args": [
+          "fmt",
+          "--stdin",
+          "${file:name}"
+        ],
+        "cwd": "${file:dir}",
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": [
+            "js",
+            "mjs",
+            "cjs",
+            "jsx",
+            "ts",
+            "mts",
+            "cts",
+            "tsx",
+            "json",
+            "md",
+            "markdown",
+            "toml",
+            "css",
+            "scss",
+            "less",
+            "sass",
+            "html",
+            "htm",
+            "xml",
+            "svg",
+            "yaml",
+            "yml",
+            "graphql",
+            "gql",
+            "jsonc"
+          ],
+          "settings": {
+            "format.useProjectConfig": true
+          }
+        }
+      },
+      {
+        "id": "minify-document",
+        "title": "%command.minifyDocument%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=html",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": [
+            "html",
+            "htm"
+          ]
+        }
+      },
+      {
+        "id": "minify-selection",
+        "title": "%command.minifySelection%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=html",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "selection",
+        "output": "replaceSelection",
+        "when": {
+          "extensions": [
+            "html",
+            "htm"
+          ]
+        }
+      },
+      {
+        "id": "minify-file",
+        "title": "%command.minifyFile%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=html",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-i",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "none",
+        "output": "notify",
+        "when": {
+          "extensions": [
+            "html",
+            "htm"
+          ]
+        },
+        "runOnSave": {
+          "extensions": [
+            "html",
+            "htm"
+          ],
+          "settings": {
+            "minify.onSave": true
+          }
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=html",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.html"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.html"
+        },
+        "when": {
+          "extensions": [
+            "html"
+          ]
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=html",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.htm"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.htm"
+        },
+        "when": {
+          "extensions": [
+            "htm"
+          ]
+        }
+      },
+      {
+        "id": "minify-document",
+        "title": "%command.minifyDocument%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=css",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": [
+            "css"
+          ]
+        }
+      },
+      {
+        "id": "minify-selection",
+        "title": "%command.minifySelection%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=css",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "selection",
+        "output": "replaceSelection",
+        "when": {
+          "extensions": [
+            "css"
+          ]
+        }
+      },
+      {
+        "id": "minify-file",
+        "title": "%command.minifyFile%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=css",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-i",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "none",
+        "output": "notify",
+        "when": {
+          "extensions": [
+            "css"
+          ]
+        },
+        "runOnSave": {
+          "extensions": [
+            "css"
+          ],
+          "settings": {
+            "minify.onSave": true
+          }
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=css",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.css"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.css"
+        },
+        "when": {
+          "extensions": [
+            "css"
+          ]
+        }
+      },
+      {
+        "id": "minify-document",
+        "title": "%command.minifyDocument%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=js",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": [
+            "js",
+            "mjs",
+            "cjs"
+          ]
+        }
+      },
+      {
+        "id": "minify-selection",
+        "title": "%command.minifySelection%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=js",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "selection",
+        "output": "replaceSelection",
+        "when": {
+          "extensions": [
+            "js",
+            "mjs",
+            "cjs"
+          ]
+        }
+      },
+      {
+        "id": "minify-file",
+        "title": "%command.minifyFile%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=js",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-i",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "none",
+        "output": "notify",
+        "when": {
+          "extensions": [
+            "js",
+            "mjs",
+            "cjs"
+          ]
+        },
+        "runOnSave": {
+          "extensions": [
+            "js",
+            "mjs",
+            "cjs"
+          ],
+          "settings": {
+            "minify.onSave": true
+          }
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=js",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.js"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.js"
+        },
+        "when": {
+          "extensions": [
+            "js"
+          ]
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=js",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.mjs"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.mjs"
+        },
+        "when": {
+          "extensions": [
+            "mjs"
+          ]
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=js",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.cjs"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.cjs"
+        },
+        "when": {
+          "extensions": [
+            "cjs"
+          ]
+        }
+      },
+      {
+        "id": "minify-document",
+        "title": "%command.minifyDocument%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=json",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": [
+            "json"
+          ]
+        }
+      },
+      {
+        "id": "minify-selection",
+        "title": "%command.minifySelection%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=json",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "selection",
+        "output": "replaceSelection",
+        "when": {
+          "extensions": [
+            "json"
+          ]
+        }
+      },
+      {
+        "id": "minify-file",
+        "title": "%command.minifyFile%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=json",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-i",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "none",
+        "output": "notify",
+        "when": {
+          "extensions": [
+            "json"
+          ]
+        },
+        "runOnSave": {
+          "extensions": [
+            "json"
+          ],
+          "settings": {
+            "minify.onSave": true
+          }
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=json",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.json"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.json"
+        },
+        "when": {
+          "extensions": [
+            "json"
+          ]
+        }
+      },
+      {
+        "id": "minify-document",
+        "title": "%command.minifyDocument%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=svg",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": [
+            "svg"
+          ]
+        }
+      },
+      {
+        "id": "minify-selection",
+        "title": "%command.minifySelection%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=svg",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "selection",
+        "output": "replaceSelection",
+        "when": {
+          "extensions": [
+            "svg"
+          ]
+        }
+      },
+      {
+        "id": "minify-file",
+        "title": "%command.minifyFile%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=svg",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-i",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "none",
+        "output": "notify",
+        "when": {
+          "extensions": [
+            "svg"
+          ]
+        },
+        "runOnSave": {
+          "extensions": [
+            "svg"
+          ],
+          "settings": {
+            "minify.onSave": true
+          }
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=svg",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.svg"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.svg"
+        },
+        "when": {
+          "extensions": [
+            "svg"
+          ]
+        }
+      },
+      {
+        "id": "minify-document",
+        "title": "%command.minifyDocument%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=xml",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": [
+            "xml"
+          ]
+        }
+      },
+      {
+        "id": "minify-selection",
+        "title": "%command.minifySelection%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=xml",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "selection",
+        "output": "replaceSelection",
+        "when": {
+          "extensions": [
+            "xml"
+          ]
+        }
+      },
+      {
+        "id": "minify-file",
+        "title": "%command.minifyFile%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=xml",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-i",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "none",
+        "output": "notify",
+        "when": {
+          "extensions": [
+            "xml"
+          ]
+        },
+        "runOnSave": {
+          "extensions": [
+            "xml"
+          ],
+          "settings": {
+            "minify.onSave": true
+          }
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=xml",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.xml"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.xml"
+        },
+        "when": {
+          "extensions": [
+            "xml"
+          ]
+        }
+      },
+      {
+        "id": "minify-document",
+        "title": "%command.minifyDocument%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=xhtml",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": [
+            "xhtml"
+          ]
+        }
+      },
+      {
+        "id": "minify-selection",
+        "title": "%command.minifySelection%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=xhtml",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "selection",
+        "output": "replaceSelection",
+        "when": {
+          "extensions": [
+            "xhtml"
+          ]
+        }
+      },
+      {
+        "id": "minify-file",
+        "title": "%command.minifyFile%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=xhtml",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-i",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "none",
+        "output": "notify",
+        "when": {
+          "extensions": [
+            "xhtml"
+          ]
+        },
+        "runOnSave": {
+          "extensions": [
+            "xhtml"
+          ],
+          "settings": {
+            "minify.onSave": true
+          }
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=xhtml",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.xhtml"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.xhtml"
+        },
+        "when": {
+          "extensions": [
+            "xhtml"
+          ]
+        }
+      },
+      {
+        "id": "minify-document",
+        "title": "%command.minifyDocument%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=rss",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": [
+            "rss"
+          ]
+        }
+      },
+      {
+        "id": "minify-selection",
+        "title": "%command.minifySelection%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=rss",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "selection",
+        "output": "replaceSelection",
+        "when": {
+          "extensions": [
+            "rss"
+          ]
+        }
+      },
+      {
+        "id": "minify-file",
+        "title": "%command.minifyFile%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=rss",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-i",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "none",
+        "output": "notify",
+        "when": {
+          "extensions": [
+            "rss"
+          ]
+        },
+        "runOnSave": {
+          "extensions": [
+            "rss"
+          ],
+          "settings": {
+            "minify.onSave": true
+          }
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=rss",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.rss"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.rss"
+        },
+        "when": {
+          "extensions": [
+            "rss"
+          ]
+        }
+      },
+      {
+        "id": "minify-document",
+        "title": "%command.minifyDocument%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=webmanifest",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": [
+            "webmanifest"
+          ]
+        }
+      },
+      {
+        "id": "minify-selection",
+        "title": "%command.minifySelection%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=webmanifest",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "selection",
+        "output": "replaceSelection",
+        "when": {
+          "extensions": [
+            "webmanifest"
+          ]
+        }
+      },
+      {
+        "id": "minify-file",
+        "title": "%command.minifyFile%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=webmanifest",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-i",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "none",
+        "output": "notify",
+        "when": {
+          "extensions": [
+            "webmanifest"
+          ]
+        },
+        "runOnSave": {
+          "extensions": [
+            "webmanifest"
+          ],
+          "settings": {
+            "minify.onSave": true
+          }
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=webmanifest",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.webmanifest"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.webmanifest"
+        },
+        "when": {
+          "extensions": [
+            "webmanifest"
+          ]
+        }
+      },
+      {
+        "id": "minify-document",
+        "title": "%command.minifyDocument%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=php",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": [
+            "php",
+            "phtml"
+          ]
+        }
+      },
+      {
+        "id": "minify-selection",
+        "title": "%command.minifySelection%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=php",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "selection",
+        "output": "replaceSelection",
+        "when": {
+          "extensions": [
+            "php",
+            "phtml"
+          ]
+        }
+      },
+      {
+        "id": "minify-file",
+        "title": "%command.minifyFile%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=php",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-i",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "none",
+        "output": "notify",
+        "when": {
+          "extensions": [
+            "php",
+            "phtml"
+          ]
+        },
+        "runOnSave": {
+          "extensions": [
+            "php",
+            "phtml"
+          ],
+          "settings": {
+            "minify.onSave": true
+          }
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=php",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.php"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.php"
+        },
+        "when": {
+          "extensions": [
+            "php"
+          ]
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=php",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.phtml"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.phtml"
+        },
+        "when": {
+          "extensions": [
+            "phtml"
+          ]
+        }
+      },
+      {
+        "id": "minify-document",
+        "title": "%command.minifyDocument%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=asp",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": [
+            "asp"
+          ]
+        }
+      },
+      {
+        "id": "minify-selection",
+        "title": "%command.minifySelection%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=asp",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "selection",
+        "output": "replaceSelection",
+        "when": {
+          "extensions": [
+            "asp"
+          ]
+        }
+      },
+      {
+        "id": "minify-file",
+        "title": "%command.minifyFile%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=asp",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-i",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "none",
+        "output": "notify",
+        "when": {
+          "extensions": [
+            "asp"
+          ]
+        },
+        "runOnSave": {
+          "extensions": [
+            "asp"
+          ],
+          "settings": {
+            "minify.onSave": true
+          }
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=asp",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.asp"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.asp"
+        },
+        "when": {
+          "extensions": [
+            "asp"
+          ]
+        }
+      },
+      {
+        "id": "minify-document",
+        "title": "%command.minifyDocument%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=ejs",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": [
+            "ejs"
+          ]
+        }
+      },
+      {
+        "id": "minify-selection",
+        "title": "%command.minifySelection%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=ejs",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "selection",
+        "output": "replaceSelection",
+        "when": {
+          "extensions": [
+            "ejs"
+          ]
+        }
+      },
+      {
+        "id": "minify-file",
+        "title": "%command.minifyFile%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=ejs",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-i",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "none",
+        "output": "notify",
+        "when": {
+          "extensions": [
+            "ejs"
+          ]
+        },
+        "runOnSave": {
+          "extensions": [
+            "ejs"
+          ],
+          "settings": {
+            "minify.onSave": true
+          }
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=ejs",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.ejs"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.ejs"
+        },
+        "when": {
+          "extensions": [
+            "ejs"
+          ]
+        }
+      },
+      {
+        "id": "minify-document",
+        "title": "%command.minifyDocument%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=gohtml",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": [
+            "gohtml"
+          ]
+        }
+      },
+      {
+        "id": "minify-selection",
+        "title": "%command.minifySelection%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=gohtml",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "selection",
+        "output": "replaceSelection",
+        "when": {
+          "extensions": [
+            "gohtml"
+          ]
+        }
+      },
+      {
+        "id": "minify-file",
+        "title": "%command.minifyFile%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=gohtml",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-i",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "none",
+        "output": "notify",
+        "when": {
+          "extensions": [
+            "gohtml"
+          ]
+        },
+        "runOnSave": {
+          "extensions": [
+            "gohtml"
+          ],
+          "settings": {
+            "minify.onSave": true
+          }
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=gohtml",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.gohtml"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.gohtml"
+        },
+        "when": {
+          "extensions": [
+            "gohtml"
+          ]
+        }
+      },
+      {
+        "id": "minify-document",
+        "title": "%command.minifyDocument%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=handlebars",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": [
+            "hbs",
+            "handlebars"
+          ]
+        }
+      },
+      {
+        "id": "minify-selection",
+        "title": "%command.minifySelection%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=handlebars",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "selection",
+        "output": "replaceSelection",
+        "when": {
+          "extensions": [
+            "hbs",
+            "handlebars"
+          ]
+        }
+      },
+      {
+        "id": "minify-file",
+        "title": "%command.minifyFile%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=handlebars",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-i",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "none",
+        "output": "notify",
+        "when": {
+          "extensions": [
+            "hbs",
+            "handlebars"
+          ]
+        },
+        "runOnSave": {
+          "extensions": [
+            "hbs",
+            "handlebars"
+          ],
+          "settings": {
+            "minify.onSave": true
+          }
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=handlebars",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.hbs"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.hbs"
+        },
+        "when": {
+          "extensions": [
+            "hbs"
+          ]
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=handlebars",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.handlebars"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.handlebars"
+        },
+        "when": {
+          "extensions": [
+            "handlebars"
+          ]
+        }
+      },
+      {
+        "id": "minify-document",
+        "title": "%command.minifyDocument%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=mustache",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": [
+            "mustache"
+          ]
+        }
+      },
+      {
+        "id": "minify-selection",
+        "title": "%command.minifySelection%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=mustache",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "selection",
+        "output": "replaceSelection",
+        "when": {
+          "extensions": [
+            "mustache"
+          ]
+        }
+      },
+      {
+        "id": "minify-file",
+        "title": "%command.minifyFile%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=mustache",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-i",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "none",
+        "output": "notify",
+        "when": {
+          "extensions": [
+            "mustache"
+          ]
+        },
+        "runOnSave": {
+          "extensions": [
+            "mustache"
+          ],
+          "settings": {
+            "minify.onSave": true
+          }
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=mustache",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.mustache"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.mustache"
+        },
+        "when": {
+          "extensions": [
+            "mustache"
+          ]
+        }
+      },
+      {
+        "id": "minify-document",
+        "title": "%command.minifyDocument%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=tmpl",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": "replaceDocument",
+        "when": {
+          "extensions": [
+            "tmpl"
+          ]
+        }
+      },
+      {
+        "id": "minify-selection",
+        "title": "%command.minifySelection%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=tmpl",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "selection",
+        "output": "replaceSelection",
+        "when": {
+          "extensions": [
+            "tmpl"
+          ]
+        }
+      },
+      {
+        "id": "minify-file",
+        "title": "%command.minifyFile%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=tmpl",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-i",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "none",
+        "output": "notify",
+        "when": {
+          "extensions": [
+            "tmpl"
+          ]
+        },
+        "runOnSave": {
+          "extensions": [
+            "tmpl"
+          ],
+          "settings": {
+            "minify.onSave": true
+          }
+        }
+      },
+      {
+        "id": "minify-document-new",
+        "title": "%command.minifyDocumentNew%",
+        "command": "minify",
+        "args": [
+          "-q",
+          "--type=tmpl",
+          "${setting:minify.keepHtmlComments}",
+          "${setting:minify.keepHtmlConditionalComments}",
+          "${setting:minify.keepHtmlQuotes}",
+          "${setting:minify.keepHtmlWhitespace}",
+          "${setting:minify.keepSvgComments}",
+          "${setting:minify.jsKeepVarNames}",
+          "--js-precision",
+          "${setting:minify.jsPrecision}",
+          "--css-precision",
+          "${setting:minify.cssPrecision}",
+          "--json-precision",
+          "${setting:minify.jsonPrecision}",
+          "${setting:minify.jsonKeepNumbers}",
+          "${setting:minify.xmlKeepWhitespace}",
+          "-o",
+          "${file:dir}/${file:stem}${setting:minify.suffix}.tmpl"
+        ],
+        "shell": false,
+        "in": "background",
+        "stdin": "document",
+        "output": {
+          "to": "open",
+          "path": "${file:dir}/${file:stem}${setting:minify.suffix}.tmpl"
+        },
+        "when": {
+          "extensions": [
+            "tmpl"
+          ]
+        }
+      }
+    ],
+    "formatters": [
+      {
+        "language": "javascript",
+        "command": "dprint fmt --stdin {file} --plugins https://plugins.dprint.dev/typescript-0.104.2.wasm",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": false
+          }
+        }
+      },
+      {
+        "language": "javascript",
+        "command": "dprint fmt --stdin {file}",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": true
+          }
+        }
+      },
+      {
+        "language": "typescript",
+        "command": "dprint fmt --stdin {file} --plugins https://plugins.dprint.dev/typescript-0.104.2.wasm",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": false
+          }
+        }
+      },
+      {
+        "language": "typescript",
+        "command": "dprint fmt --stdin {file}",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": true
+          }
+        }
+      },
+      {
+        "language": "tsx",
+        "command": "dprint fmt --stdin {file} --plugins https://plugins.dprint.dev/typescript-0.104.2.wasm",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": false
+          }
+        }
+      },
+      {
+        "language": "tsx",
+        "command": "dprint fmt --stdin {file}",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": true
+          }
+        }
+      },
+      {
+        "language": "json",
+        "command": "dprint fmt --stdin {file} --plugins https://plugins.dprint.dev/json-0.28.3.wasm",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": false
+          }
+        }
+      },
+      {
+        "language": "json",
+        "command": "dprint fmt --stdin {file}",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": true
+          }
+        }
+      },
+      {
+        "language": "markdown",
+        "command": "dprint fmt --stdin {file} --plugins https://plugins.dprint.dev/markdown-0.31.1.wasm",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": false
+          }
+        }
+      },
+      {
+        "language": "markdown",
+        "command": "dprint fmt --stdin {file}",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": true
+          }
+        }
+      },
+      {
+        "language": "toml",
+        "command": "dprint fmt --stdin {file} --plugins https://plugins.dprint.dev/toml-0.11.3.wasm",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": false
+          }
+        }
+      },
+      {
+        "language": "toml",
+        "command": "dprint fmt --stdin {file}",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": true
+          }
+        }
+      },
+      {
+        "language": "css",
+        "command": "dprint fmt --stdin {file} --plugins https://plugins.dprint.dev/g-plane/malva-v0.16.2.wasm",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": false
+          }
+        }
+      },
+      {
+        "language": "css",
+        "command": "dprint fmt --stdin {file}",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": true
+          }
+        }
+      },
+      {
+        "language": "scss",
+        "command": "dprint fmt --stdin {file} --plugins https://plugins.dprint.dev/g-plane/malva-v0.16.2.wasm",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": false
+          }
+        }
+      },
+      {
+        "language": "scss",
+        "command": "dprint fmt --stdin {file}",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": true
+          }
+        }
+      },
+      {
+        "language": "less",
+        "command": "dprint fmt --stdin {file} --plugins https://plugins.dprint.dev/g-plane/malva-v0.16.2.wasm",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": false
+          }
+        }
+      },
+      {
+        "language": "less",
+        "command": "dprint fmt --stdin {file}",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": true
+          }
+        }
+      },
+      {
+        "language": "sass",
+        "command": "dprint fmt --stdin {file} --plugins https://plugins.dprint.dev/g-plane/malva-v0.16.2.wasm",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": false
+          }
+        }
+      },
+      {
+        "language": "sass",
+        "command": "dprint fmt --stdin {file}",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": true
+          }
+        }
+      },
+      {
+        "language": "html",
+        "command": "dprint fmt --stdin {file} --plugins https://plugins.dprint.dev/g-plane/markup_fmt-v0.28.0.wasm https://plugins.dprint.dev/g-plane/malva-v0.16.2.wasm https://plugins.dprint.dev/typescript-0.104.2.wasm",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": false
+          }
+        }
+      },
+      {
+        "language": "html",
+        "command": "dprint fmt --stdin {file}",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": true
+          }
+        }
+      },
+      {
+        "language": "xml",
+        "command": "dprint fmt --stdin {file} --plugins https://plugins.dprint.dev/g-plane/markup_fmt-v0.28.0.wasm",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": false
+          }
+        }
+      },
+      {
+        "language": "xml",
+        "command": "dprint fmt --stdin {file}",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": true
+          }
+        }
+      },
+      {
+        "language": "svg",
+        "command": "dprint fmt --stdin {file} --plugins https://plugins.dprint.dev/g-plane/markup_fmt-v0.28.0.wasm https://plugins.dprint.dev/g-plane/malva-v0.16.2.wasm https://plugins.dprint.dev/typescript-0.104.2.wasm",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": false
+          }
+        }
+      },
+      {
+        "language": "svg",
+        "command": "dprint fmt --stdin {file}",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": true
+          }
+        }
+      },
+      {
+        "language": "yaml",
+        "command": "dprint fmt --stdin {file} --plugins https://plugins.dprint.dev/g-plane/pretty_yaml-v0.6.0.wasm",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": false
+          }
+        }
+      },
+      {
+        "language": "yaml",
+        "command": "dprint fmt --stdin {file}",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": true
+          }
+        }
+      },
+      {
+        "language": "graphql",
+        "command": "dprint fmt --stdin {file} --plugins https://plugins.dprint.dev/g-plane/pretty_graphql-v0.2.3.wasm",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": false
+          }
+        }
+      },
+      {
+        "language": "graphql",
+        "command": "dprint fmt --stdin {file}",
+        "formatOnSave": true,
+        "when": {
+          "settings": {
+            "format.useProjectConfig": true
+          }
+        }
+      }
+    ],
+    "settings": [
+      {
+        "key": "format.useProjectConfig",
+        "title": "%setting.format.useProjectConfig.title%",
+        "description": "%setting.format.useProjectConfig.description%",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "minify.onSave",
+        "title": "%setting.minify.onSave.title%",
+        "description": "%setting.minify.onSave.description%",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "minify.suffix",
+        "title": "%setting.minify.suffix.title%",
+        "description": "%setting.minify.suffix.description%",
+        "type": "choice",
+        "default": "-min",
+        "options": [
+          "-min",
+          ".min",
+          "-minified",
+          ".minified"
+        ]
+      },
+      {
+        "key": "minify.keepHtmlComments",
+        "title": "%setting.minify.keepHtmlComments.title%",
+        "description": "%setting.minify.keepHtmlComments.description%",
+        "type": "boolean",
+        "default": false,
+        "flag": "--html-keep-comments"
+      },
+      {
+        "key": "minify.keepHtmlConditionalComments",
+        "title": "%setting.minify.keepHtmlConditionalComments.title%",
+        "description": "%setting.minify.keepHtmlConditionalComments.description%",
+        "type": "boolean",
+        "default": false,
+        "flag": "--html-keep-conditional-comments"
+      },
+      {
+        "key": "minify.keepHtmlQuotes",
+        "title": "%setting.minify.keepHtmlQuotes.title%",
+        "description": "%setting.minify.keepHtmlQuotes.description%",
+        "type": "boolean",
+        "default": false,
+        "flag": "--html-keep-quotes"
+      },
+      {
+        "key": "minify.keepHtmlWhitespace",
+        "title": "%setting.minify.keepHtmlWhitespace.title%",
+        "description": "%setting.minify.keepHtmlWhitespace.description%",
+        "type": "boolean",
+        "default": false,
+        "flag": "--html-keep-whitespace"
+      },
+      {
+        "key": "minify.keepSvgComments",
+        "title": "%setting.minify.keepSvgComments.title%",
+        "description": "%setting.minify.keepSvgComments.description%",
+        "type": "boolean",
+        "default": false,
+        "flag": "--svg-keep-comments"
+      },
+      {
+        "key": "minify.jsKeepVarNames",
+        "title": "%setting.minify.jsKeepVarNames.title%",
+        "description": "%setting.minify.jsKeepVarNames.description%",
+        "type": "boolean",
+        "default": false,
+        "flag": "--js-keep-var-names"
+      },
+      {
+        "key": "minify.jsPrecision",
+        "title": "%setting.minify.jsPrecision.title%",
+        "description": "%setting.minify.jsPrecision.description%",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 20,
+        "integer": true
+      },
+      {
+        "key": "minify.cssPrecision",
+        "title": "%setting.minify.cssPrecision.title%",
+        "description": "%setting.minify.cssPrecision.description%",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 20,
+        "integer": true
+      },
+      {
+        "key": "minify.jsonPrecision",
+        "title": "%setting.minify.jsonPrecision.title%",
+        "description": "%setting.minify.jsonPrecision.description%",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 20,
+        "integer": true
+      },
+      {
+        "key": "minify.jsonKeepNumbers",
+        "title": "%setting.minify.jsonKeepNumbers.title%",
+        "description": "%setting.minify.jsonKeepNumbers.description%",
+        "type": "boolean",
+        "default": false,
+        "flag": "--json-keep-numbers"
+      },
+      {
+        "key": "minify.xmlKeepWhitespace",
+        "title": "%setting.minify.xmlKeepWhitespace.title%",
+        "description": "%setting.minify.xmlKeepWhitespace.description%",
+        "type": "boolean",
+        "default": false,
+        "flag": "--xml-keep-whitespace"
+      }
+    ],
+    "buttons": [
+      {
+        "command": "format-document",
+        "where": "toolbar",
+        "title": "%button.format%",
+        "icon": "icons/format.svg",
+        "when": {
+          "extensions": [
+            "js",
+            "mjs",
+            "cjs",
+            "jsx",
+            "ts",
+            "mts",
+            "cts",
+            "tsx",
+            "json",
+            "md",
+            "markdown",
+            "toml",
+            "css",
+            "scss",
+            "less",
+            "sass",
+            "html",
+            "htm",
+            "xml",
+            "svg",
+            "yaml",
+            "yml",
+            "graphql",
+            "gql",
+            "jsonc"
+          ]
+        }
+      },
+      {
+        "command": "minify-document",
+        "where": "toolbar",
+        "title": "%button.minify%",
+        "icon": "icons/minify.svg",
+        "when": {
+          "extensions": [
+            "html",
+            "htm",
+            "css",
+            "js",
+            "mjs",
+            "cjs",
+            "json",
+            "svg",
+            "xml",
+            "xhtml",
+            "rss",
+            "webmanifest",
+            "php",
+            "phtml",
+            "asp",
+            "ejs",
+            "gohtml",
+            "hbs",
+            "handlebars",
+            "mustache",
+            "tmpl"
+          ]
+        }
+      }
+    ],
+    "menus": [
+      {
+        "command": "format-document",
+        "where": [
+          "editor"
+        ],
+        "when": {
+          "extensions": [
+            "js",
+            "mjs",
+            "cjs",
+            "jsx",
+            "ts",
+            "mts",
+            "cts",
+            "tsx",
+            "json",
+            "md",
+            "markdown",
+            "toml",
+            "css",
+            "scss",
+            "less",
+            "sass",
+            "html",
+            "htm",
+            "xml",
+            "svg",
+            "yaml",
+            "yml",
+            "graphql",
+            "gql",
+            "jsonc"
+          ]
+        }
+      },
+      {
+        "command": "minify-document",
+        "where": [
+          "editor"
+        ],
+        "when": {
+          "extensions": [
+            "html",
+            "htm",
+            "css",
+            "js",
+            "mjs",
+            "cjs",
+            "json",
+            "svg",
+            "xml",
+            "xhtml",
+            "rss",
+            "webmanifest",
+            "php",
+            "phtml",
+            "asp",
+            "ejs",
+            "gohtml",
+            "hbs",
+            "handlebars",
+            "mustache",
+            "tmpl"
+          ]
+        }
+      },
+      {
+        "command": "minify-document-new",
+        "where": [
+          "editor"
+        ],
+        "when": {
+          "extensions": [
+            "html",
+            "htm",
+            "css",
+            "js",
+            "mjs",
+            "cjs",
+            "json",
+            "svg",
+            "xml",
+            "xhtml",
+            "rss",
+            "webmanifest",
+            "php",
+            "phtml",
+            "asp",
+            "ejs",
+            "gohtml",
+            "hbs",
+            "handlebars",
+            "mustache",
+            "tmpl"
+          ]
+        }
+      },
+      {
+        "command": "minify-selection",
+        "where": [
+          "selection"
+        ],
+        "when": {
+          "extensions": [
+            "html",
+            "htm",
+            "css",
+            "js",
+            "mjs",
+            "cjs",
+            "json",
+            "svg",
+            "xml",
+            "xhtml",
+            "rss",
+            "webmanifest",
+            "php",
+            "phtml",
+            "asp",
+            "ejs",
+            "gohtml",
+            "hbs",
+            "handlebars",
+            "mustache",
+            "tmpl"
+          ]
+        }
+      },
+      {
+        "command": "minify-file",
+        "where": [
+          "file"
+        ],
+        "when": {
+          "extensions": [
+            "html",
+            "htm",
+            "css",
+            "js",
+            "mjs",
+            "cjs",
+            "json",
+            "svg",
+            "xml",
+            "xhtml",
+            "rss",
+            "webmanifest",
+            "php",
+            "phtml",
+            "asp",
+            "ejs",
+            "gohtml",
+            "hbs",
+            "handlebars",
+            "mustache",
+            "tmpl"
+          ]
+        }
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "ctrl+alt+m",
+        "command": "minify-document",
+        "when": {
+          "extensions": [
+            "html",
+            "htm",
+            "css",
+            "js",
+            "mjs",
+            "cjs",
+            "json",
+            "svg",
+            "xml",
+            "xhtml",
+            "rss",
+            "webmanifest",
+            "php",
+            "phtml",
+            "asp",
+            "ejs",
+            "gohtml",
+            "hbs",
+            "handlebars",
+            "mustache",
+            "tmpl"
+          ]
+        }
+      },
+      {
+        "key": "ctrl+alt+n",
+        "command": "minify-document-new",
+        "when": {
+          "extensions": [
+            "html",
+            "htm",
+            "css",
+            "js",
+            "mjs",
+            "cjs",
+            "json",
+            "svg",
+            "xml",
+            "xhtml",
+            "rss",
+            "webmanifest",
+            "php",
+            "phtml",
+            "asp",
+            "ejs",
+            "gohtml",
+            "hbs",
+            "handlebars",
+            "mustache",
+            "tmpl"
+          ]
+        }
+      }
+    ]
+  }
+}
