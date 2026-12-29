@@ -2,7 +2,7 @@
   "$schema": "https://winc.si/schema/plugin.schema.json",
   "manifestVersion": 1,
   "type": "declarative",
-  "id": "dudw.Winc-compress-formatter",
+  "id": "dudw.winc-compress-formatter",
   "name": "%plugin.name%",
   "description": "%plugin.description%",
   "version": "0.1.0",
